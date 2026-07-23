@@ -68,7 +68,7 @@ export default function Testimonials() {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className="relative flex items-center justify-center w-6 h-6"
+                className="relative flex items-center justify-center w-11 h-11"
               >
                 <span className={`absolute w-3.5 h-3.5 transition-all duration-500 ${
                   i === active ? 'bg-gold w-6' : 'bg-dark-border'
