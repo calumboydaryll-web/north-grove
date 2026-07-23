@@ -3,7 +3,6 @@ import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import FloatingMessenger from "@/components/FloatingMessenger";
-import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -38,7 +37,6 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingMessenger />
-        <BackToTop />
       </body>
     </html>
   );
