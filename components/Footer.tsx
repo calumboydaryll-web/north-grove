@@ -59,7 +59,7 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6">
           <div className="text-[11px] text-text-muted-light">
-            &copy; 2024 NORTH GROVE. All rights reserved.
+            &copy; 2026 NORTH GROVE. All rights reserved.
           </div>
         </div>
       </div>
