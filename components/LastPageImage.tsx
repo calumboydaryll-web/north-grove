@@ -9,6 +9,7 @@ export default function LastPageImage() {
         fill
         sizes="100vw"
         className="object-cover object-center"
+        quality={95}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-dark-primary/60 via-transparent to-dark-primary/20" />
     </section>

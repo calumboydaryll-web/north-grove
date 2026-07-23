@@ -1,36 +1,72 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import Image from 'next/image'
 
 const links = [
   { label: 'Home', href: '#hero' },
+  { label: 'Towers', href: '#towers' },
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
   { label: 'Location', href: '#location' },
-  { label: 'Pricing', href: '#units' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('Home')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('hero')
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pathname = usePathname()
+  const isSubpage = pathname !== '/'
 
   useEffect(() => {
-    const onScroll = () => {
+    const update = () => {
       setScrolled(window.scrollY > 60)
-      const ids = links.map(l => l.href.slice(1))
-      for (const id of ids.reverse()) {
-        const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= 200) {
-          setActive(links.find(l => l.href === `#${id}`)?.label || 'Home')
-          break
+      if (isSubpage) return
+      if (scrollTimer.current) clearTimeout(scrollTimer.current)
+      scrollTimer.current = setTimeout(() => {
+        const ids = links.map(l => l.href.slice(1))
+        let current = ids[0]
+        let closest = Infinity
+        for (const id of ids) {
+          const el = document.getElementById(id)
+          if (!el) continue
+          const top = Math.abs(el.getBoundingClientRect().top)
+          if (top < closest) {
+            closest = top
+            current = id
+          }
         }
-      }
+        setActiveSection(current)
+      }, 200)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      if (scrollTimer.current) clearTimeout(scrollTimer.current)
+    }
+  }, [isSubpage])
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (isSubpage) return
+    e.preventDefault()
+    const id = href.slice(1)
+    setActiveSection(id)
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    setMenuOpen(false)
+  }
+
+  const isActive = (href: string) => {
+    if (isSubpage) return false
+    return activeSection === href.slice(1)
+  }
+
+  const linkHref = (href: string) => isSubpage ? `/${href}` : href
 
   return (
     <nav
@@ -39,23 +75,32 @@ export default function Nav() {
       }`}
     >
       <div className="flex items-center justify-between px-4 sm:px-8 lg:px-16 py-6 max-w-7xl mx-auto">
+        <a href={isSubpage ? '/' : '#hero'} onClick={(e) => !isSubpage && handleClick(e, '#hero')} className="flex items-center gap-3">
+          <Image
+            src="/logo/logo.png"
+            alt="North Grove"
+            width={40}
+            height={40}
+            className="object-contain shrink-0"
+          />
           <div>
             <div className="text-white font-bold text-lg tracking-[3px] uppercase leading-none">NORTH GROVE</div>
             <div className="text-text-muted-dark text-[10px] tracking-[2px] uppercase leading-tight">PREMIER TOWNSHIP</div>
           </div>
+        </a>
 
         <div className="hidden lg:flex items-center gap-8">
           {links.map(link => (
             <a
               key={link.label}
-              href={link.href}
-              onClick={() => setActive(link.label)}
+              href={linkHref(link.href)}
+              onClick={(e) => handleClick(e, link.href)}
               className={`relative text-xs uppercase tracking-[1.5px] font-medium transition-colors duration-300 ${
-                active === link.label ? 'text-gold' : 'text-text-muted-dark hover:text-white'
+                isActive(link.href) ? 'text-gold' : 'text-text-muted-dark hover:text-white'
               }`}
             >
               {link.label}
-              {active === link.label && (
+              {isActive(link.href) && (
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-gold" />
               )}
             </a>
@@ -64,7 +109,8 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href={isSubpage ? '/#contact' : '#contact'}
+            onClick={(e) => !isSubpage && handleClick(e, '#contact')}
             className="hidden sm:inline-flex items-center px-5 py-[10px] border border-gold text-white text-[11px] uppercase tracking-[1px] font-medium transition-all duration-300 hover:bg-gold hover:text-[#0E1217]"
             style={{ borderWidth: '1.5px' }}
           >
@@ -90,16 +136,16 @@ export default function Nav() {
           {links.map(link => (
             <a
               key={link.label}
-              href={link.href}
-              onClick={() => { setActive(link.label); setMenuOpen(false) }}
+              href={linkHref(link.href)}
+              onClick={(e) => handleClick(e, link.href)}
               className={`text-sm uppercase tracking-[1.5px] font-medium transition-colors ${
-                active === link.label ? 'text-gold' : 'text-text-muted-dark'
+                isActive(link.href) ? 'text-gold' : 'text-text-muted-dark'
               }`}
             >
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="inline-flex items-center justify-center px-5 py-3 border border-gold text-gold text-xs uppercase tracking-[1px] font-medium">
+          <a href={isSubpage ? '/#contact' : '#contact'} onClick={(e) => !isSubpage && handleClick(e, '#contact')} className="inline-flex items-center justify-center px-5 py-3 border border-gold text-gold text-xs uppercase tracking-[1px] font-medium">
             Get A Quote
           </a>
         </div>

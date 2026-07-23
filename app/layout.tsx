@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import FloatingMessenger from "@/components/FloatingMessenger";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -27,9 +31,14 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${playfair.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-dark-primary text-text-dark antialiased">
-        {children}
+        <Nav />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <FloatingMessenger />
+        <BackToTop />
       </body>
     </html>
   );

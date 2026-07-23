@@ -5,30 +5,17 @@ import Image from 'next/image'
 import ScrollReveal from './ScrollReveal'
 
 const photos = [
-  { src: '/images/gallery-4.webp', alt: 'North Grove at Pristina Town' },
-  { src: '/images/gallery-1.webp', alt: 'Development Overview' },
-  { src: '/images/img-8575.webp', alt: 'North Grove View' },
-  { src: '/images/gallery-2.webp', alt: 'Community Living' },
-  { src: '/images/img-8576.webp', alt: 'Property Landscape' },
-  { src: '/images/gallery-5.webp', alt: 'Modern Living' },
-  { src: '/images/img-8577.webp', alt: 'Surroundings' },
-  { src: '/images/gallery-7.webp', alt: 'Evening Views' },
-  { src: '/images/gallery-3.webp', alt: 'Architecture' },
-  { src: '/images/img-8578.webp', alt: 'Street View' },
-  { src: '/images/gallery-6.webp', alt: 'Interior Spaces' },
-  { src: '/images/img-8579.webp', alt: 'Development Progress' },
-  { src: '/images/clubhouse.png', alt: 'Clubhouse Amenity' },
-  { src: '/images/img-8582.webp', alt: 'Landscape Design' },
-  { src: '/images/img-8583.webp', alt: 'Community Spaces' },
+  { src: '/gallery/Picture1.webp', alt: 'Tower Perspective' },
+  { src: '/gallery/Picture2.webp', alt: 'Unit Interior View' },
+  { src: '/gallery/Picture3.webp', alt: 'Living Space Design' },
+  { src: '/gallery/Picture4.webp', alt: 'Building Exterior' },
+  { src: '/gallery/Picture5.webp', alt: 'Community Lifestyle' },
 ]
 
 const layout: { cols: number; indices: number[] }[] = [
   { cols: 1, indices: [0] },
-  { cols: 3, indices: [1, 2, 3] },
-  { cols: 3, indices: [4, 5, 6] },
-  { cols: 2, indices: [7, 8] },
-  { cols: 3, indices: [9, 10, 11] },
-  { cols: 3, indices: [12, 13, 14] },
+  { cols: 2, indices: [1, 2] },
+  { cols: 2, indices: [3, 4] },
 ]
 
 export default function PhotoGallery() {
@@ -79,11 +66,7 @@ export default function PhotoGallery() {
             <div
               key={ri}
               className={`grid gap-4 sm:gap-5 ${
-                row.cols === 1
-                  ? 'grid-cols-1'
-                  : row.cols === 2
-                  ? 'grid-cols-2'
-                  : 'grid-cols-2 sm:grid-cols-3'
+                row.cols === 1 ? 'grid-cols-1' : 'grid-cols-2'
               }`}
             >
               {row.indices.map((pi, ii) => {
@@ -94,31 +77,19 @@ export default function PhotoGallery() {
                     <div
                       onClick={() => open(pi)}
                       className={`group relative overflow-hidden cursor-pointer bg-dark-card border border-dark-border/60 ${
-                        isHero ? 'aspect-[21/9]' : 'aspect-[4/3]'
+                        isHero ? 'aspect-video' : 'aspect-video'
                       }`}
                     >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes={
-                          isHero
-                            ? '100vw'
-                            : '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
-                        }
+                        sizes={isHero ? '100vw' : '50vw'}
                         className="object-cover transition-all duration-700 group-hover:scale-105"
+                        quality={90}
                       />
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                      <div className="absolute inset-0 ring-0 ring-inset transition-all duration-500 group-hover:ring-1 group-hover:ring-gold/40" />
-
-                      <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
-                        <div className="w-8 h-[1.5px] bg-gold/80 mb-2.5 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100" />
-                        <div className="text-xs sm:text-sm font-medium text-white tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
-                          {photo.alt}
-                        </div>
-                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     </div>
                   </ScrollReveal>
                 )
@@ -168,6 +139,7 @@ export default function PhotoGallery() {
               className="object-contain"
               sizes="100vw"
               priority
+              quality={95}
             />
           </div>
 

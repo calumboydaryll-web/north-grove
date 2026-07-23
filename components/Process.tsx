@@ -41,13 +41,14 @@ export default function Process() {
           </ScrollReveal>
 
           <ScrollReveal delay={200}>
-            <div className="relative aspect-[3/4] lg:aspect-auto lg:h-[700px] overflow-hidden">
+            <div className="relative aspect-video overflow-hidden">
               <Image
-                src="/images/location-map.jpg"
+                src="/other-images/map-1.png"
                 alt="North Grove at Pristina Town Location Map"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
+                quality={90}
               />
             </div>
           </ScrollReveal>

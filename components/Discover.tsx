@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import ScrollReveal from './ScrollReveal'
 
 export default function Discover() {
@@ -15,6 +16,15 @@ export default function Discover() {
             <p className="text-sm sm:text-base leading-relaxed text-text-muted-dark max-w-2xl mx-auto">
               Pristina Town is a master-planned township in Brgy. Bacayan, near Talamban, Cebu City, thoughtfully designed to offer a balanced lifestyle of convenience, nature, and growth. This emerging community combines residential, commercial, and lifestyle spaces with wide open areas, future developments, and essential establishments nearby — including schools, hospitals, and shopping centers.
             </p>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 text-gold text-xs uppercase tracking-[1.5px] font-medium mt-8 transition-colors duration-300 hover:text-white"
+            >
+              Inquire about units
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14" /><path d="M12 5l7 7-7 7" />
+              </svg>
+            </Link>
           </div>
         </ScrollReveal>
       </div>
